@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube チャンネルダッシュボード</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <h1>YouTube チャンネルダッシュボード</h1>
+
+  <section class="card">
+    <label for="apiKey">YouTube Data API v3 キー</label>
+    <input type="password" id="apiKey" placeholder="APIキーを入力してください">
+    <p class="hint">キーはこのブラウザの localStorage にのみ保存され、外部送信されません。</p>
+  </section>
+
+  <section class="card">
+    <label for="channelUrl">チャンネルURL</label>
+    <div class="search-row">
+      <input type="text" id="channelUrl" placeholder="https://www.youtube.com/@example または チャンネルID/URL">
+      <button id="searchBtn">検索</button>
+    </div>
+  </section>
+
+  <p id="status" class="status"></p>
+
+  <section id="result" class="result hidden">
+    <div class="channel-header">
+      <img id="channelThumbnail" alt="チャンネルアイコン">
+      <div>
+        <h2 id="channelTitle"></h2>
+        <p id="channelDescription"></p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <span class="stat-label">総再生回数</span>
+        <span class="stat-value" id="viewCount"></span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">登録者数</span>
+        <span class="stat-value" id="subscriberCount"></span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">動画数</span>
+        <span class="stat-value" id="videoCount"></span>
+      </div>
+    </div>
+
+    <h3>人気動画 トップ5</h3>
+    <ol id="topVideos" class="video-list"></ol>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
